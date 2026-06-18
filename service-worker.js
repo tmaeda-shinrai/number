@@ -1,5 +1,5 @@
 /* service-worker.js — cache offline (app shell) */
-const CACHE = 'number-v5';
+const CACHE = 'number-v6';
 const ASSETS = [
   './',
   './index.html',

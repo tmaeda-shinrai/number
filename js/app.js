@@ -46,6 +46,15 @@
       el.textContent = c.cleared ? '' : c.value;
       frag.appendChild(el);
     });
+    // Completa a última linha parcial com células vazias (só visual: fecha a
+    // grade até o fim da linha; não fazem parte do jogo nem são clicáveis).
+    const C = Game.cols(state);
+    const fillers = (C - state.cells.length % C) % C;
+    for (let f = 0; f < fillers; f++) {
+      const el = document.createElement('div');
+      el.className = 'cell filler';
+      frag.appendChild(el);
+    }
     boardEl.replaceChildren(frag);
     if (selected >= 0) {
       const sel = boardEl.querySelector(`.cell[data-i="${selected}"]`);
