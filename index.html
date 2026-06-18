@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#2563eb">
+  <title>Number Match</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">9</span>
+      <h1>Number Match</h1>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="stat-val" id="score">0</span><span class="stat-lbl">pontos</span></div>
+      <div class="stat"><span class="stat-val" id="remaining">0</span><span class="stat-lbl">restam</span></div>
+    </div>
+  </header>
+
+  <div class="levels" id="levels" role="group" aria-label="Dificuldade">
+    <button class="lvl" data-level="facil">Fácil</button>
+    <button class="lvl" data-level="medio">Médio</button>
+    <button class="lvl" data-level="dificil">Difícil</button>
+  </div>
+
+  <main class="board-wrap">
+    <div id="board" class="board" aria-label="Tabuleiro do jogo"></div>
+  </main>
+
+  <nav class="actions">
+    <button class="btn" id="btn-undo" title="Desfazer"><span class="ic">↶</span><span>Desfazer</span></button>
+    <button class="btn" id="btn-hint" title="Dica"><span class="ic">💡</span><span>Dica</span></button>
+    <button class="btn btn-primary" id="btn-add" title="Adicionar números"><span class="ic">＋</span><span>Adicionar</span></button>
+    <button class="btn" id="btn-new" title="Novo jogo"><span class="ic">↻</span><span>Novo</span></button>
+  </nav>
+
+  <!-- Overlay de vitória -->
+  <div class="overlay" id="overlay" hidden>
+    <div class="overlay-card">
+      <div class="trophy">🏆</div>
+      <h2>Você venceu!</h2>
+      <p>Pontuação final: <strong id="final-score">0</strong></p>
+      <button class="btn btn-primary" id="btn-overlay-new">Jogar de novo</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="js/game.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
